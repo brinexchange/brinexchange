@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrineXchange — Water Exchange Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#0b0f14;
+  --ink-mid:#121c28;
+  --ink-soft:#1a2a3a;
+  --c1:#00d4ff;
+  --c2:#00a8cc;
+  --c3:#007a99;
+  --c4:#004f66;
+  --c5:rgba(0,212,255,0.12);
+  --c6:rgba(0,212,255,0.06);
+  --border:rgba(0,168,204,0.18);
+  --border-strong:rgba(0,212,255,0.28);
+  --salt:#f5f2ec;
+  --cream:#faf8f4;
+  --muted:#5a7a8a;
+  --serif:'Playfair Display',serif;
+  --sans:'IBM Plex Sans',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--ink);color:var(--salt);overflow-x:hidden;}
+
+/* LOGO */
+.logo{font-family:var(--serif);font-size:1.3rem;color:var(--salt);text-decoration:none;letter-spacing:-0.01em;font-style:normal;}
+.logo .x-mark{color:var(--c1);font-style:normal;text-shadow:0 0 18px rgba(0,212,255,0.5);}
+.logo-lg{font-family:var(--serif);font-size:2rem;color:var(--salt);text-decoration:none;letter-spacing:-0.01em;font-style:normal;}
+.logo-lg .x-mark{color:var(--c1);font-style:normal;text-shadow:0 0 24px rgba(0,212,255,0.5);}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 3rem;
+  background:rgba(11,15,20,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:0.5px solid rgba(0,168,204,0.15);
+}
+nav ul{display:flex;list-style:none;gap:2rem;align-items:center;}
+nav ul li a{font-size:0.8rem;font-weight:400;color:var(--muted);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s;}
+nav ul li a:hover{color:var(--c1);}
+.nav-cta{
+  border:0.5px solid var(--c2) !important;
+  color:var(--c1) !important;
+  padding:0.45rem 1.1rem !important;
+  border-radius:2px !important;
+  font-family:var(--mono) !important;
+  font-size:0.72rem !important;
+  letter-spacing:0.06em !important;
+  transition:background 0.2s, color 0.2s !important;
+}
+.nav-cta:hover{background:var(--c2) !important;color:white !important;}
+
+/* TICKER */
+.ticker-bar{
+  position:fixed;top:62px;left:0;right:0;z-index:99;
+  background:var(--ink-mid);
+  border-bottom:0.5px solid var(--border);
+  padding:0.4rem 0;overflow:hidden;
+}
+.ticker-track{display:flex;gap:3rem;animation:ticker 28s linear infinite;width:max-content;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.tick-item{display:flex;align-items:center;gap:0.6rem;font-family:var(--mono);font-size:0.7rem;white-space:nowrap;}
+.tick-name{color:var(--muted);letter-spacing:0.06em;}
+.tick-val{color:var(--salt);font-weight:500;}
+.tick-chg{font-size:0.65rem;}
+.up{color:var(--c1);}
+.dn{color:#e05c5c;}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:10rem 3rem 5rem;position:relative;overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,168,204,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,168,204,0.05) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-glow{
+  position:absolute;top:15%;right:0;width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{max-width:780px;position:relative;z-index:2;}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:0.75rem;
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;
+  color:var(--c2);text-transform:uppercase;margin-bottom:2rem;
+}
+.kicker-dot{width:6px;height:6px;border-radius:50%;background:var(--c1);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero h1{font-family:var(--serif);font-size:clamp(2.8rem,5.5vw,4.6rem);line-height:1.05;letter-spacing:-0.02em;color:var(--salt);margin-bottom:2rem;}
+.hero h1 em{font-style:italic;color:var(--c2);}
+.hero-sub{font-size:1.05rem;font-weight:300;line-height:1.8;color:rgba(245,242,236,0.5);max-width:560px;margin-bottom:3rem;}
+.hero-actions{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--c2);color:var(--ink);
+  padding:0.85rem 2rem;border:none;
+  font-family:var(--sans);font-size:0.875rem;font-weight:500;cursor:pointer;
+  letter-spacing:0.02em;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);
+  transition:background 0.2s;text-decoration:none;display:inline-block;
+}
+.btn-primary:hover{background:var(--c1);}
+.btn-ghost{
+  border:0.5px solid rgba(0,168,204,0.3);color:rgba(245,242,236,0.5);
+  padding:0.85rem 1.75rem;font-family:var(--sans);font-size:0.875rem;
+  font-weight:300;cursor:pointer;letter-spacing:0.02em;background:transparent;
+  transition:border-color 0.2s,color 0.2s;text-decoration:none;display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--c1);color:var(--c1);}
+
+/* MARKET STRIP */
+.market-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:0.5px solid var(--border);margin-top:4rem;position:relative;z-index:2;}
+.mkt-cell{background:rgba(18,28,40,0.9);padding:1.25rem 1.5rem;}
+.mkt-label{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase;margin-bottom:0.5rem;}
+.mkt-val{font-family:var(--serif);font-size:1.5rem;color:var(--salt);}
+.mkt-sub{font-family:var(--mono);font-size:0.7rem;color:var(--c2);margin-top:0.2rem;}
+
+/* SHARED */
+section{padding:6rem 3rem;}
+.s-label{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--c2);margin-bottom:1rem;}
+.s-title{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.12;letter-spacing:-0.02em;margin-bottom:1rem;}
+.s-desc{font-size:0.95rem;font-weight:300;line-height:1.8;max-width:480px;}
+
+/* PRODUCTS */
+.products-section{background:var(--ink-mid);}
+.products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.product-card{background:var(--ink);padding:2rem 1.75rem;border-bottom:2px solid transparent;transition:border-color 0.2s,background 0.2s;}
+.product-card:hover{background:var(--ink-soft);border-bottom-color:var(--c1);}
+.product-grade{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--c2);margin-bottom:1rem;}
+.product-name{font-family:var(--serif);font-size:1.2rem;color:var(--salt);margin-bottom:0.75rem;line-height:1.3;}
+.product-desc{font-size:0.8rem;font-weight:300;line-height:1.65;color:rgba(245,242,236,0.4);}
+.product-tag{display:inline-block;margin-top:1.25rem;font-family:var(--mono);font-size:0.62rem;letter-spacing:0.08em;color:var(--c3);border:0.5px solid var(--c3);padding:0.25rem 0.6rem;}
+
+/* THESIS */
+.thesis-section{background:var(--ink-soft);}
+.thesis-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;margin-top:3rem;}
+.thesis-stat-block{display:flex;flex-direction:column;gap:2rem;}
+.thesis-stat{border-left:2px solid var(--c2);padding-left:1.5rem;}
+.thesis-num{font-family:var(--serif);font-size:2.4rem;color:var(--salt);line-height:1;}
+.thesis-num span{font-size:1.2rem;color:var(--c1);}
+.thesis-stat-label{font-size:0.8rem;color:var(--muted);margin-top:0.35rem;font-weight:300;line-height:1.5;}
+.thesis-points{display:flex;flex-direction:column;gap:1.75rem;}
+.thesis-point{display:flex;gap:1.25rem;align-items:flex-start;}
+.tp-num{font-family:var(--mono);font-size:0.7rem;color:var(--c1);border:0.5px solid var(--c3);width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.tp-body h4{font-size:0.9rem;font-weight:500;color:var(--salt);margin-bottom:0.35rem;}
+.tp-body p{font-size:0.82rem;font-weight:300;line-height:1.65;color:var(--muted);}
+
+/* STRUCTURE */
+.structure-section{background:var(--ink);}
+.structure-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:center;}
+.exchange-diagram{border:0.5px solid var(--border-strong);padding:2rem;}
+.diag-title{font-family:var(--mono);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;border-bottom:0.5px solid var(--border);padding-bottom:0.75rem;}
+.diag-layers{display:flex;flex-direction:column;gap:0.75rem;}
+.diag-layer{display:flex;align-items:center;gap:1rem;padding:0.85rem 1rem;background:rgba(18,28,40,0.7);border-left:2px solid var(--border);transition:border-left-color 0.2s,background 0.2s;}
+.diag-layer:hover{border-left-color:var(--c1);background:var(--ink-soft);}
+.layer-icon{width:32px;height:32px;border-radius:2px;background:var(--c5);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.layer-icon svg{width:15px;height:15px;stroke:var(--c1);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.layer-name{font-size:0.82rem;font-weight:500;color:var(--salt);}
+.layer-desc{font-size:0.72rem;color:var(--muted);margin-top:0.2rem;}
+.diag-connector{width:1px;height:16px;background:var(--border);margin-left:2rem;}
+
+/* WAITLIST */
+.waitlist-section{background:var(--ink-mid);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);text-align:center;padding:7rem 3rem;}
+.waitlist-section .s-label{color:var(--c2);}
+.waitlist-section .s-title{color:var(--salt);margin:0 auto 0.75rem;}
+.waitlist-section .s-desc{color:rgba(245,242,236,0.35);margin:0 auto 2.5rem;}
+.wl-form{display:flex;gap:0;max-width:440px;margin:0 auto;}
+.wl-input{flex:1;padding:0.9rem 1.25rem;background:var(--c6);border:0.5px solid var(--border-strong);border-right:none;color:var(--salt);font-family:var(--sans);font-size:0.875rem;outline:none;transition:border-color 0.2s;}
+.wl-input::placeholder{color:rgba(245,242,236,0.2);}
+.wl-input:focus{border-color:var(--c1);}
+.wl-btn{background:var(--c2);color:var(--ink);border:none;padding:0.9rem 1.5rem;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background 0.2s;font-weight:500;}
+.wl-btn:hover{background:var(--c1);}
+.wl-note{font-family:var(--mono);font-size:0.65rem;color:rgba(245,242,236,0.18);margin-top:1.25rem;letter-spacing:0.04em;}
+.wl-success{display:none;font-family:var(--mono);font-size:0.8rem;color:var(--c1);margin-top:1rem;letter-spacing:0.04em;}
+
+/* FOOTER */
+footer{background:var(--ink);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;border-top:0.5px solid var(--border);}
+.footer-meta{font-family:var(--mono);font-size:0.65rem;color:rgba(90,122,138,0.5);letter-spacing:0.06em;text-align:right;line-height:1.7;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Brine<span class="x-mark">X</span>change</a>
+  <ul>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#thesis">Thesis</a></li>
+    <li><a href="#structure">Structure</a></li>
+    <li><a href="#access" class="nav-cta">Request Access</a></li>
+  </ul>
+</nav>
+
+<div class="ticker-bar">
+  <div class="ticker-track">
+    <div class="tick-item"><span class="tick-name">BWX-A1</span><span class="tick-val">$4.82/bbl</span><span class="tick-chg up">+1.4%</span></div>
+    <div class="tick-item"><span class="tick-name">BWX-B2</span><span class="tick-val">$2.31/bbl</span><span class="tick-chg dn">-0.6%</span></div>
+    <div class="tick-item"><span class="tick-name">WFX-DEC26</span><span class="tick-val">$38.40/AF</span><span class="tick-chg up">+2.1%</span></div>
+    <div class="tick-item"><span class="tick-name">BDC-SW</span><span class="tick-val">$0.94/cr</span><span class="tick-chg up">+0.3%</span></div>
+    <div class="tick-item"><span class="tick-name">BWX-C3</span><span class="tick-val">$1.17/bbl</span><span class="tick-chg dn">-1.2%</span></div>
+    <div class="tick-item"><span class="tick-name">WFX-MAR27</span><span class="tick-val">$41.20/AF</span><span class="tick-chg up">+0.8%</span></div>
+    <div class="tick-item"><span class="tick-name">RWX-TX1</span><span class="tick-val">$6.10/bbl</span><span class="tick-chg up">+3.2%</span></div>
+    <div class="tick-item"><span class="tick-name">BDC-NM</span><span class="tick-val">$1.02/cr</span><span class="tick-chg dn">-0.4%</span></div>
+    <div class="tick-item"><span class="tick-name">BWX-A1</span><span class="tick-val">$4.82/bbl</span><span class="tick-chg up">+1.4%</span></div>
+    <div class="tick-item"><span class="tick-name">BWX-B2</span><span class="tick-val">$2.31/bbl</span><span class="tick-chg dn">-0.6%</span></div>
+    <div class="tick-item"><span class="tick-name">WFX-DEC26</span><span class="tick-val">$38.40/AF</span><span class="tick-chg up">+2.1%</span></div>
+    <div class="tick-item"><span class="tick-name">BDC-SW</span><span class="tick-val">$0.94/cr</span><span class="tick-chg up">+0.3%</span></div>
+    <div class="tick-item"><span class="tick-name">BWX-C3</span><span class="tick-val">$1.17/bbl</span><span class="tick-chg dn">-1.2%</span></div>
+    <div class="tick-item"><span class="tick-name">WFX-MAR27</span><span class="tick-val">$41.20/AF</span><span class="tick-chg up">+0.8%</span></div>
+    <div class="tick-item"><span class="tick-name">RWX-TX1</span><span class="tick-val">$6.10/bbl</span><span class="tick-chg up">+3.2%</span></div>
+    <div class="tick-item"><span class="tick-name">BDC-NM</span><span class="tick-val">$1.02/cr</span><span class="tick-chg dn">-0.4%</span></div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-kicker"><span class="kicker-dot"></span>Now accepting institutional inquiries</div>
+    <h1>The first exchange<br>for <em>fit-for-purpose</em><br>water products</h1>
+    <p class="hero-sub">BrineXchange establishes a regulated marketplace for graded brine products, disposal credits, water futures, and refined water derivatives — bringing commodity-market discipline to water's most complex transactions.</p>
+    <div class="hero-actions">
+      <a href="#access" class="btn-primary">Request Access</a>
+      <a href="#thesis" class="btn-ghost">Read the Thesis</a>
+    </div>
+  </div>
+  <div class="market-strip">
+    <div class="mkt-cell"><div class="mkt-label">Market Focus</div><div class="mkt-val">Water</div><div class="mkt-sub">Fit-for-purpose grading</div></div>
+    <div class="mkt-cell"><div class="mkt-label">Asset Classes</div><div class="mkt-val">5+</div><div class="mkt-sub">Brines · Credits · Futures</div></div>
+    <div class="mkt-cell"><div class="mkt-label">Domicile</div><div class="mkt-val">Texas</div><div class="mkt-sub">Brine LLC · Est. 04/2026</div></div>
+    <div class="mkt-cell"><div class="mkt-label">Stage</div><div class="mkt-val">Pre-launch</div><div class="mkt-sub">Institutional access open</div></div>
+  </div>
+</section>
+
+<section id="products" class="products-section">
+  <div class="products-header">
+    <div>
+      <div class="s-label">Tradeable instruments</div>
+      <h2 class="s-title" style="color:var(--salt);">What trades on Brine<span style="color:var(--c1);text-shadow:0 0 16px rgba(0,212,255,0.4);">X</span>change</h2>
+    </div>
+    <p class="s-desc" style="color:rgba(245,242,236,0.35);font-size:0.85rem;">Each instrument is graded, standardized, and independently verified before listing on the exchange.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card"><div class="product-grade">Grade A · B · C Series</div><div class="product-name">Fit-for-Purpose Brine Products</div><div class="product-desc">Standardized brine water products graded by salinity, mineral composition, and intended application. Priced per barrel with full provenance disclosure.</div><div class="product-tag">Spot · Forward</div></div>
+    <div class="product-card"><div class="product-grade">Disposal Credits</div><div class="product-name">Brine Disposal & Injection Credits</div><div class="product-desc">Transferable credits for produced water and brine disposal capacity. Supports regulatory compliance and operational flexibility for oil & gas operators.</div><div class="product-tag">Credit · Offset</div></div>
+    <div class="product-card"><div class="product-grade">Futures · Options</div><div class="product-name">Water Futures & Derivatives</div><div class="product-desc">Standardized contracts for future water delivery and allocation — enabling price discovery, hedging, and capital formation across the water sector.</div><div class="product-tag">Futures · Options · Swaps</div></div>
+    <div class="product-card"><div class="product-grade">Refined Products</div><div class="product-name">Treated & Recycled Water</div><div class="product-desc">Exchange-listed instruments for treated water outputs including desalinated brine, reclaimed industrial water, and specification-grade process water.</div><div class="product-tag">Spot · Contract</div></div>
+    <div class="product-card"><div class="product-grade">Rights & Allocations</div><div class="product-name">Water Rights Instruments</div><div class="product-desc">Structured transfer and leasing of water rights and regulatory allocations, with legal documentation and title verification integrated into the exchange workflow.</div><div class="product-tag">Transfer · Lease · Lien</div></div>
+    <div class="product-card"><div class="product-grade">Coming Soon</div><div class="product-name">Mineral & Brine Derivatives</div><div class="product-desc">Next-generation instruments tied to mineral content value in high-salinity brines — lithium, potassium, and rare element concentration indices.</div><div class="product-tag">Index · Derivative</div></div>
+  </div>
+</section>
+
+<section id="thesis" class="thesis-section">
+  <div class="s-label">Investment thesis</div>
+  <h2 class="s-title" style="color:var(--salt);">Water is the next commodity frontier</h2>
+  <div class="thesis-grid">
+    <div class="thesis-stat-block">
+      <div class="thesis-stat"><div class="thesis-num">$1<span>T+</span></div><div class="thesis-stat-label">Estimated annual value of water transactions with no standardized exchange infrastructure</div></div>
+      <div class="thesis-stat"><div class="thesis-num">70<span>%</span></div><div class="thesis-stat-label">Of produced water in the Permian Basin currently disposed of with no value recovery</div></div>
+      <div class="thesis-stat"><div class="thesis-num">2030</div><div class="thesis-stat-label">Year by which the USGS projects critical water stress across the U.S. Southwest</div></div>
+    </div>
+    <div class="thesis-points">
+      <div class="thesis-point"><div class="tp-num">01</div><div class="tp-body"><h4>No exchange exists</h4><p>Water transactions today are fragmented, OTC, and largely undocumented. BrineXchange is building the infrastructure layer that the market lacks.</p></div></div>
+      <div class="thesis-point"><div class="tp-num">02</div><div class="tp-body"><h4>Fit-for-purpose unlocks value</h4><p>Not all water is equal. Grading brine by application-suitability creates tiered markets — turning disposal cost centers into revenue-generating assets.</p></div></div>
+      <div class="thesis-point"><div class="tp-num">03</div><div class="tp-body"><h4>Futures enable capital formation</h4><p>Standardized water futures contracts allow hedging, index creation, and institutional capital allocation into the water sector at scale.</p></div></div>
+      <div class="thesis-point"><div class="tp-num">04</div><div class="tp-body"><h4>Texas is the proving ground</h4><p>The Permian Basin's produced water challenge, combined with Texas's favorable regulatory environment, makes this the ideal launchpad for a national exchange.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="structure" class="structure-section">
+  <div class="structure-inner">
+    <div>
+      <div class="s-label">Platform architecture</div>
+      <h2 class="s-title" style="color:var(--salt);">Built as an exchange, not a broker</h2>
+      <p class="s-desc" style="color:rgba(245,242,236,0.4);margin-bottom:2rem;">BrineXchange operates as neutral infrastructure — standardizing, listing, matching, and clearing water product transactions with full audit trails.</p>
+      <a href="#access" class="btn-primary">Request Investor Deck</a>
+    </div>
+    <div class="exchange-diagram">
+      <div class="diag-title">Exchange stack — Brine<span style="color:var(--c1);">X</span>change v1</div>
+      <div class="diag-layers">
+        <div class="diag-layer"><div class="layer-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div><div class="layer-name">Price Discovery & Matching</div><div class="layer-desc">Bid/ask orderbook · Real-time clearing</div></div></div>
+        <div class="diag-connector"></div>
+        <div class="diag-layer"><div class="layer-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div><div class="layer-name">Verification & Grading</div><div class="layer-desc">Independent lab certification · Provenance chain</div></div></div>
+        <div class="diag-connector"></div>
+        <div class="diag-layer"><div class="layer-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><div class="layer-name">Documentation & Settlement</div><div class="layer-desc">Auto-generated contracts · Title transfer · Escrow</div></div></div>
+        <div class="diag-connector"></div>
+        <div class="diag-layer"><div class="layer-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div><div class="layer-name">Participant Layer</div><div class="layer-desc">Accredited buyers · Operators · Utilities · Funds</div></div></div>
+        <div class="diag-connector"></div>
+        <div class="diag-layer"><div class="layer-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20"/></svg></div><div><div class="layer-name">Regulatory & Compliance</div><div class="layer-desc">Texas Water Code · Federal oversight · IP protection</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="access" class="waitlist-section">
+  <div class="s-label">Institutional access</div>
+  <h2 class="s-title">Join the founding participant network</h2>
+  <p class="s-desc">BrineXchange is accepting a limited number of institutional partners, investors, and strategic participants ahead of launch. Request access to receive the investor deck and schedule a briefing.</p>
+  <div class="wl-form">
+    <input class="wl-input" type="email" placeholder="institutional@email.com" id="wl-email"/>
+    <button class="wl-btn" onclick="handleAccess()">Request Access</button>
+  </div>
+  <div class="wl-success" id="wl-success">// Access request received. We will be in contact shortly.</div>
+  <div class="wl-note">Brine LLC · West Lake Hills, TX 78746 · Est. April 2026</div>
+</section>
+
+<footer>
+  <a href="#" class="logo-lg">Brine<span class="x-mark">X</span>change</a>
+  <div class="footer-meta">
+    Brine LLC · TX File #806561716<br>
+    &copy; 2026 Brine LLC. All rights reserved.<br>
+    brinexchange.com
+  </div>
+</footer>
+
+<script>
+function handleAccess(){
+  const input=document.getElementById('wl-email');
+  const msg=document.getElementById('wl-success');
+  if(input.value&&input.value.includes('@')){
+    document.querySelector('.wl-form').style.display='none';
+    msg.style.display='block';
+  } else {
+    input.style.borderColor='#e05c5c';
+    setTimeout(()=>{input.style.borderColor='';},1500);
+  }
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
